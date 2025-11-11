@@ -1,0 +1,938 @@
+{
+	"info": {
+		"_postman_id": "a3774508-a5e6-443e-91ed-80ac3ddb4d1c",
+		"name": "Kelaasor_Advanced_Project",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48565142",
+		"_collection_link": "https://belahidoost-3536583.postman.co/workspace/Bardia-Elahidoost's-Workspace~9d2ae9d8-7f1c-47f8-8230-e439a764079f/collection/48565142-a3774508-a5e6-443e-91ed-80ac3ddb4d1c?action=share&source=collection_link&creator=48565142"
+	},
+	"item": [
+		{
+			"name": "[Admin]",
+			"item": [
+				{
+					"name": "Admin: Login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "username",
+									"value": "bardia",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "2363",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseURL}}/token/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"token",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Admin: Create Course",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyODYyNTQ1LCJpYXQiOjE3NjI4NjIyNDUsImp0aSI6IjRmYzVjZDkzM2RiZDQ3ZThhYjk3MDQyOGJjYTMyOTUxIiwidXNlcl9pZCI6IjEifQ.-ZZ_u2mHnMHceehDtq2gnLTf9goa8_o3ioo_6It1jtI",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Advanced Python\",\r\n    \"instructor\": \"Project Teacher\",\r\n    \"price\": \"100.00\",\r\n    \"course_type\": \"OFFLINE\",\r\n    \"access_duration_days\": 90\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/admin/courses/create/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"admin",
+								"courses",
+								"create",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Admin: Create Discount",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyODYyNTQ1LCJpYXQiOjE3NjI4NjIyNDUsImp0aSI6IjRmYzVjZDkzM2RiZDQ3ZThhYjk3MDQyOGJjYTMyOTUxIiwidXNlcl9pZCI6IjEifQ.-ZZ_u2mHnMHceehDtq2gnLTf9goa8_o3ioo_6It1jtI",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"code\": \"TEST20\",\r\n    \"discount_type\": \"PERCENT\",\r\n    \"value\": 20,\r\n    \"valid_from\": \"2025-01-01T00:00:00Z\",\r\n    \"valid_to\": \"2026-01-01T00:00:00Z\",\r\n    \"max_usage\": 100\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/admin/discounts/create/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"admin",
+								"discounts",
+								"create",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Admin: Update Course",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyODY0NTcwLCJpYXQiOjE3NjI4NjQyNzAsImp0aSI6Ijc0NzAwNjNkYTI0YjQxYjhiNGU1MTM2ZTExZDY1MzZmIiwidXNlcl9pZCI6IjEifQ.EysyuIqOnXG9PNRNt0px6NcomBT4zam5C7CHSyoW8TM",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Updated Python Course\",\r\n    \"instructor\": \"New Instructor\",\r\n    \"price\": \"120.00\",\r\n    \"course_type\": \"OFFLINE\",\r\n    \"access_duration_days\": 90\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/admin/courses/1/update/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"admin",
+								"courses",
+								"1",
+								"update",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Admin: Delete Course",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyODY0NTcwLCJpYXQiOjE3NjI4NjQyNzAsImp0aSI6Ijc0NzAwNjNkYTI0YjQxYjhiNGU1MTM2ZTExZDY1MzZmIiwidXNlcl9pZCI6IjEifQ.EysyuIqOnXG9PNRNt0px6NcomBT4zam5C7CHSyoW8TM",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/admin/courses/1/delete/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"admin",
+								"courses",
+								"1",
+								"delete",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Admin: Create Stepped Price",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyODY0NTcwLCJpYXQiOjE3NjI4NjQyNzAsImp0aSI6Ijc0NzAwNjNkYTI0YjQxYjhiNGU1MTM2ZTExZDY1MzZmIiwidXNlcl9pZCI6IjEifQ.EysyuIqOnXG9PNRNt0px6NcomBT4zam5C7CHSyoW8TM",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"course\": 1,\r\n    \"min_quantity\": 2,\r\n    \"max_quantity\": 5,\r\n    \"price_per_person\": \"80.00\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/admin/stepped-price/create/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"admin",
+								"stepped-price",
+								"create",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Admin: Manually Enroll User",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyODY0OTY5LCJpYXQiOjE3NjI4NjQ2NjksImp0aSI6IjYwMjM5YmFhY2UxNDRjOTA4ZDQzMmJkMmM5ODBmZWVmIiwidXNlcl9pZCI6IjEifQ.J_bAp4XvRYPiairLoUMbWtmC8RMo7QaV4jKlkO4Hwkw",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"user_id\": 4,\r\n    \"course_id\": 1\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/admin/enroll/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"admin",
+								"enroll",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Admin: Manually Unenroll User",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyODY0OTY5LCJpYXQiOjE3NjI4NjQ2NjksImp0aSI6IjYwMjM5YmFhY2UxNDRjOTA4ZDQzMmJkMmM5ODBmZWVmIiwidXNlcl9pZCI6IjEifQ.J_bAp4XvRYPiairLoUMbWtmC8RMo7QaV4jKlkO4Hwkw",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"user_id\": 4,\r\n    \"course_id\": 1\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/admin/unenroll/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"admin",
+								"unenroll",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "[User Registration]",
+			"item": [
+				{
+					"name": "1. Request OTP",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"phone_number\": \"user_one\"}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/request-otp/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"request-otp",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "2. Verify OTP",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"phone_number\": \"user_one\",\r\n    \"otp\": \"9874\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/verify-otp/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"verify-otp",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "3. Login as User",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "username",
+									"value": "user_one",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "gXbq9XUYc2i@Epq",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseURL}}/token/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"token",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "4. Update Profile",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyODYzMDMxLCJpYXQiOjE3NjI4NjI3MzEsImp0aSI6IjE3MmMzMTJkZDY0MDQzZTBhZDllMzg5MWJjYjhmMDhlIiwidXNlcl9pZCI6IjMifQ.zuj4E0vxhwfLynfo_KRImYd8Rm9acMXGDuef_I9q1mg",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"full_name\": \"Test User One\"}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/update-profile/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"update-profile",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "[Store & Cart]",
+			"item": [
+				{
+					"name": "List All Courses",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/courses/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"courses",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add to Cart",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyODYzMjM4LCJpYXQiOjE3NjI4NjI5MzgsImp0aSI6Ijk5NzM1YzM4NDJiODQ2MjI4ZWI3NTNiNWRkZDQ1NzI5IiwidXNlcl9pZCI6IjMifQ.huE5qYbb0vwXUgjj4RoB0Jd9dbxgM8TuuCcL27v-1m8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"course_id\": 1}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/cart/add/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"cart",
+								"add",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "View Cart",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyODYzMjM4LCJpYXQiOjE3NjI4NjI5MzgsImp0aSI6Ijk5NzM1YzM4NDJiODQ2MjI4ZWI3NTNiNWRkZDQ1NzI5IiwidXNlcl9pZCI6IjMifQ.huE5qYbb0vwXUgjj4RoB0Jd9dbxgM8TuuCcL27v-1m8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/cart/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"cart",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Apply Discount",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyODYzMjM4LCJpYXQiOjE3NjI4NjI5MzgsImp0aSI6Ijk5NzM1YzM4NDJiODQ2MjI4ZWI3NTNiNWRkZDQ1NzI5IiwidXNlcl9pZCI6IjMifQ.huE5qYbb0vwXUgjj4RoB0Jd9dbxgM8TuuCcL27v-1m8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"code\": \"TEST20\"}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/cart/apply-discount/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"cart",
+								"apply-discount",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Checkout (Group Buy)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyODYzMjM4LCJpYXQiOjE3NjI4NjI5MzgsImp0aSI6Ijk5NzM1YzM4NDJiODQ2MjI4ZWI3NTNiNWRkZDQ1NzI5IiwidXNlcl9pZCI6IjMifQ.huE5qYbb0vwXUgjj4RoB0Jd9dbxgM8TuuCcL27v-1m8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"group_usernames\": [\"user_two\"]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/cart/checkout/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"cart",
+								"checkout",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "[User Dashboard]",
+			"item": [
+				{
+					"name": "My Courses",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyODYzNTMzLCJpYXQiOjE3NjI4NjMyMzMsImp0aSI6IjI2ZjM4MGJhNTc3MzQzNjBhODZhYjU1NjA2ZTFiMzdmIiwidXNlcl9pZCI6IjMifQ.eRU-tQUp5lW72U-fmK8Ysp2iPeuVMYsf0YOCPUhgxOg",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/my-courses/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"my-courses",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "My Payment History",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyODYzNTMzLCJpYXQiOjE3NjI4NjMyMzMsImp0aSI6IjI2ZjM4MGJhNTc3MzQzNjBhODZhYjU1NjA2ZTFiMzdmIiwidXNlcl9pZCI6IjMifQ.eRU-tQUp5lW72U-fmK8Ysp2iPeuVMYsf0YOCPUhgxOg",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/my-payment-history/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"my-payment-history",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "My Notifications",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyODYzNTMzLCJpYXQiOjE3NjI4NjMyMzMsImp0aSI6IjI2ZjM4MGJhNTc3MzQzNjBhODZhYjU1NjA2ZTFiMzdmIiwidXNlcl9pZCI6IjMifQ.eRU-tQUp5lW72U-fmK8Ysp2iPeuVMYsf0YOCPUhgxOg",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/my-notifications/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"my-notifications",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "[Support Tickets]",
+			"item": [
+				{
+					"name": "User: Create Ticket",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyODYzNzM5LCJpYXQiOjE3NjI4NjM0MzksImp0aSI6IjQxNzlhNWRkNDJmMjQyZGQ5MTg0Mzg3MjIyZDFlYWM2IiwidXNlcl9pZCI6IjMifQ._Hs73Jyjg5vNu91kFh5TiOeKbJmvAoPmc2_6MSqsDGk",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"Help!\",\r\n    \"department\": \"SUPPORT\",\r\n    \"message\": \"My course is not loading.\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/tickets/create/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"tickets",
+								"create",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Admin: Login as Support",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "username",
+									"value": "support_staff",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "e99Qr2dKGX@pm5F",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseURL}}/token/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"token",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Admin: View Tickets",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyODYzODQ0LCJpYXQiOjE3NjI4NjM1NDQsImp0aSI6IjdkZGUwNTVkZDg5MDQwNWM4YzlmNDliYWZkNzM2ZWVjIiwidXNlcl9pZCI6IjIifQ.yh8eTI3NHHBCjdzxR36cA-6EGaaonsqYrxi_lfZ_BQo",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/admin/tickets/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"admin",
+								"tickets",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Admin: Reply to Ticket",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyODYzODQ0LCJpYXQiOjE3NjI4NjM1NDQsImp0aSI6IjdkZGUwNTVkZDg5MDQwNWM4YzlmNDliYWZkNzM2ZWVjIiwidXNlcl9pZCI6IjIifQ.yh8eTI3NHHBCjdzxR36cA-6EGaaonsqYrxi_lfZ_BQo",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"message\": \"We are on it.\"}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/admin/tickets/1/reply/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"admin",
+								"tickets",
+								"1",
+								"reply",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "User: View My Tickets",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyODY0MDQ2LCJpYXQiOjE3NjI4NjM3NDYsImp0aSI6IjRlY2I2NjNkMmMwMzQxNzZhNDg4MmRlNGVmMzhmYzk0IiwidXNlcl9pZCI6IjMifQ.kYxZPya1pqBVmOJstwqU_OKbLvCE8EtgitIvfNvxc88",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/tickets/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"tickets",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "User: Reply to Ticket",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyODY1MjM3LCJpYXQiOjE3NjI4NjQ5MzcsImp0aSI6IjJhMDA4NzAwNzc4NDQ3NTQ4ZTI1M2RmMzEwZDhhMWM0IiwidXNlcl9pZCI6IjMifQ.YawrhOKa2_EwOWK62NGPPCCzmYUYutaU6sSBRUfIJfY",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"message\": \"Nevermind, I figured it out. Thanks!\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/tickets/1/reply/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"tickets",
+								"1",
+								"reply",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": ""
+		}
+	]
+}
